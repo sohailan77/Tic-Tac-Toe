@@ -79,3 +79,30 @@ main {
   user-select: none;
   -webkit-tap-highlight-color: transparent;
 }
+
+
+@media only screen and (max-width: 650px) {
+  header {
+    font-size: 5vmin;
+    padding: 0.6vw 2.5vw;
+  }
+
+  .main-container {
+    margin: auto;
+  }
+
+  .game-container {
+    height: 90vmin;
+    width: 90vmin;
+  }
+
+  .box {
+    height: 30vmin;
+    width: 30vmin;
+  }
+  .reset-btn {
+    font-size: 5vmin;
+    padding: 1.8vw 4vw;
+    margin-top: 20vmin;
+  }
+}
