@@ -4,6 +4,8 @@ let newGameBtn = document.querySelector(".new-btn");
 let msgContainer = document.querySelector(".msg-container");
 let msg = document.querySelector("#msg-text");
 
+let clickSound = new Audio("click-box-sound.wav");
+let gameWinner = new Audio("winner-sound.wav");
 let turn = true; //playerX, playerO
 let count = 0;
 
@@ -20,6 +22,7 @@ const winPatterns = [
 
 boxes.forEach((box) => {
   box.addEventListener("click", () => {
+    clickSound.play();
     if (turn) {
       box.innerText = "X";
       turn = false;
@@ -29,7 +32,6 @@ boxes.forEach((box) => {
     }
     box.disabled = true;
     count++;
-
     let isWinner = checkWinner();
     if (count === 9 && !isWinner) {
       gameDraw();
@@ -58,6 +60,7 @@ const checkWinner = () => {
 };
 
 const showWinner = (winner) => {
+  gameWinner.play();
   msg.textContent = `Congratulations, Winner is ${winner}`;
   msgContainer.classList.remove("hide");
   disableBoxes();
