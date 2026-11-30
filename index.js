@@ -5,6 +5,7 @@ let msgContainer = document.querySelector(".msg-container");
 let msg = document.querySelector("#msg-text");
 
 let turn = true; //playerX, playerO
+let count = 0;
 
 const winPatterns = [
   [0, 1, 2],
@@ -27,10 +28,19 @@ boxes.forEach((box) => {
       turn = true;
     }
     box.disabled = true;
+    count++;
 
-    checkWinner();
+    let isWinner = checkWinner();
+    if (count === 9 && !isWinner) {
+      gameDraw();
+    }
   });
 });
+
+const gameDraw = () => {
+  msg.textContent = `Game was a Draw.`;
+  msgContainer.classList.remove("hide");
+};
 
 const checkWinner = () => {
   for (let pattern of winPatterns) {
@@ -41,6 +51,7 @@ const checkWinner = () => {
     if (pos1Val != "" && pos2Val != "" && pos3Val != "") {
       if (pos1Val === pos2Val && pos2Val === pos3Val) {
         showWinner(pos1Val);
+        return true;
       }
     }
   }
@@ -66,10 +77,10 @@ const enableBoxes = () => {
 };
 const resetGame = () => {
   turn = true;
+  count = 0;
   enableBoxes();
   msgContainer.classList.add("hide");
 };
 
 newGameBtn.addEventListener("click", resetGame);
 resetBtn.addEventListener("click", resetGame);
-
